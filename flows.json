@@ -1,0 +1,2350 @@
+[
+    {
+        "id": "bddd20633a52dd61",
+        "type": "tab",
+        "label": "FonteNova",
+        "disabled": false,
+        "info": "",
+        "env": [
+            {
+                "name": "epaperID",
+                "value": "c6554e1af5370458",
+                "type": "str"
+            },
+            {
+                "name": "ibcID",
+                "value": "a",
+                "type": "str"
+            },
+            {
+                "name": "wellID",
+                "value": "b",
+                "type": "str"
+            }
+        ]
+    },
+    {
+        "id": "e6868f2595875b74",
+        "type": "device event",
+        "z": "bddd20633a52dd61",
+        "name": "up",
+        "eventType": "up",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "d668a93c3c7b3c9b",
+                "5740a130ffdddc20",
+                "03344b8c6eeb05b8",
+                "f4e1214e75216082"
+            ]
+        ]
+    },
+    {
+        "id": "c085c3510189ec71",
+        "type": "device downlink",
+        "z": "bddd20633a52dd61",
+        "name": "dl_chirp",
+        "server": "localhost:8080",
+        "useTls": false,
+        "apiToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJjaGlycHN0YWNrIiwiaXNzIjoiY2hpcnBzdGFjayIsInN1YiI6IjgyZDk1NTU3LTU2ZGQtNDRmMi1hOTk0LWIwZDE0MTYzOWEwMiIsInR5cCI6ImtleSJ9.33TpDUUDiIx43AZo7ybl9_0nqWjJ_dLMRGKAMTNbswY",
+        "encoding": "base64",
+        "x": 1320,
+        "y": 1260,
+        "wires": [
+            [
+                "5b2d2926a5e0964b"
+            ]
+        ]
+    },
+    {
+        "id": "d668a93c3c7b3c9b",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "payload",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload.object",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "5740a130ffdddc20",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "full_msg",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "3a6619a72bc3bfb6",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 520,
+        "y": 540,
+        "wires": [
+            [],
+            [
+                "e51bd9e81525e821"
+            ],
+            [
+                "67df5736c4adbfb1"
+            ]
+        ]
+    },
+    {
+        "id": "5b2d2926a5e0964b",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dl_status",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "d96baad6c0ed05f5",
+        "type": "mqtt in",
+        "z": "bddd20633a52dd61",
+        "name": "chirpstack-mqtt",
+        "topic": "application/+/device/+/event/+",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "711fe199d03518d2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 40,
+        "wires": [
+            [
+                "e6868f2595875b74"
+            ]
+        ]
+    },
+    {
+        "id": "03344b8c6eeb05b8",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "deMux",
+        "property": "payload.object",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "hask",
+                "v": "status",
+                "vt": "str"
+            },
+            {
+                "t": "hask",
+                "v": "node",
+                "vt": "str"
+            },
+            {
+                "t": "hask",
+                "v": "tof",
+                "vt": "str"
+            },
+            {
+                "t": "hask",
+                "v": "bme",
+                "vt": "str"
+            },
+            {
+                "t": "hask",
+                "v": "onewire",
+                "vt": "str"
+            },
+            {
+                "t": "hask",
+                "v": "gps",
+                "vt": "str"
+            },
+            {
+                "t": "hask",
+                "v": "fill",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 7,
+        "x": 170,
+        "y": 280,
+        "wires": [
+            [],
+            [
+                "e9925b65c75f7032"
+            ],
+            [
+                "6b00fade41edab6c"
+            ],
+            [
+                "2c165ede855c190a"
+            ],
+            [
+                "8118818e81fdefc1"
+            ],
+            [
+                "ae207dc25b34a4a8"
+            ],
+            [
+                "236e10a6c085499e"
+            ]
+        ]
+    },
+    {
+        "id": "52fb022918421230",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "debugOnewire",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload.object.onewire",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1500,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "ae207dc25b34a4a8",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "debugGps",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload.object.gps",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 350,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "e9925b65c75f7032",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "fxNode",
+        "func": "return {\n    devEui: msg.payload.deviceInfo.devEui,\n    srcNode: msg.payload.deviceInfo.deviceName,\n    fPort:  msg.payload.fPort,\n    confirmed: false,\n    payload: {\n        node: {\n            vbat: msg.payload.object.node.vbat * 100,\n            cputemp: msg.payload.object.node.cputemp*10,\n            meta: msg.payload.object.node.meta\n        }\n    }\n};\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 260,
+        "wires": [
+            [
+                "0a236efdea4312ac"
+            ]
+        ]
+    },
+    {
+        "id": "0a236efdea4312ac",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 520,
+        "y": 260,
+        "wires": [
+            [
+                "ec83045856deecbc"
+            ],
+            [
+                "a865ee2830cef2db",
+                "15fa936ad0b1abd7"
+            ],
+            [
+                "82acaf48483ddcff",
+                "465a55b2c56ba1e2"
+            ]
+        ]
+    },
+    {
+        "id": "a865ee2830cef2db",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packNode_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x02"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x00"
+            },
+            {
+                "name": "vbat",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.node.vbat"
+            },
+            {
+                "name": "cputemp",
+                "type": "int16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.node.cputemp"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 260,
+        "wires": [
+            [
+                "1f8b6b6e2bfb37c9",
+                "4d8dd78d76cbafb9"
+            ]
+        ]
+    },
+    {
+        "id": "82acaf48483ddcff",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packNode_1",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x02"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x01"
+            },
+            {
+                "name": "vbat",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.node.vbat"
+            },
+            {
+                "name": "cputemp",
+                "type": "int16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.node.cputemp"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 340,
+        "wires": [
+            [
+                "1f8b6b6e2bfb37c9",
+                "51c91357f460bd20"
+            ]
+        ]
+    },
+    {
+        "id": "2c165ede855c190a",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "fxBME",
+        "func": "return {\n    devEui: msg.payload.deviceInfo.devEui,\n    srcNode: msg.payload.deviceInfo.deviceName,\n    fPort:  msg.payload.fPort,\n    confirmed: false,\n    payload: {\n        bme: {\n            temp: msg.payload.object.bme.temp *10,\n            hmd: msg.payload.object.bme.humidity *10,\n            prs: msg.payload.object.bme.pressure *10,\n            meta: msg.payload.object.bme.meta\n        }\n    }\n};\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 1000,
+        "wires": [
+            [
+                "d3195d3540fa8cf8"
+            ]
+        ]
+    },
+    {
+        "id": "1f8b6b6e2bfb37c9",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "->epaper",
+        "rules": [
+            {
+                "t": "set",
+                "p": "srcEui",
+                "pt": "msg",
+                "to": "devEui",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "devEui",
+                "pt": "msg",
+                "to": "nodes.epaper",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 920,
+        "y": 1160,
+        "wires": [
+            [
+                "0642c9223a6dd7a3",
+                "8619da18a23f1283"
+            ]
+        ]
+    },
+    {
+        "id": "d3195d3540fa8cf8",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 520,
+        "y": 1000,
+        "wires": [
+            [],
+            [
+                "ba53af242cf25011"
+            ],
+            [
+                "552dcf1d1f797a7d"
+            ]
+        ]
+    },
+    {
+        "id": "ba53af242cf25011",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packBME_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x11"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x00"
+            },
+            {
+                "name": "temp",
+                "type": "int16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.bme.temp"
+            },
+            {
+                "name": "hmd",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.bme.hmd"
+            },
+            {
+                "name": "prs",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.bme.prs"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 980,
+        "wires": [
+            [
+                "8533d572f525d342",
+                "1f8b6b6e2bfb37c9"
+            ]
+        ]
+    },
+    {
+        "id": "8533d572f525d342",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "bme0",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1470,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "7d09b61ea9900d61",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "bme1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1470,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "0642c9223a6dd7a3",
+        "type": "join",
+        "z": "bddd20633a52dd61",
+        "name": "bufPaper",
+        "mode": "custom",
+        "build": "buffer",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "",
+        "joinerType": "bin",
+        "accumulate": false,
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 1100,
+        "y": 1200,
+        "wires": [
+            [
+                "201f274e92710ec3",
+                "c085c3510189ec71"
+            ]
+        ]
+    },
+    {
+        "id": "201f274e92710ec3",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgBuf",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "552dcf1d1f797a7d",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packBME_1",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x11"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x01"
+            },
+            {
+                "name": "temp",
+                "type": "int16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.bme.temp"
+            },
+            {
+                "name": "hmd",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.bme.hmd"
+            },
+            {
+                "name": "prs",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.bme.prs"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 1020,
+        "wires": [
+            [
+                "7d09b61ea9900d61",
+                "1f8b6b6e2bfb37c9"
+            ]
+        ]
+    },
+    {
+        "id": "7344b95ca143607f",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packToF_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x12"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x00"
+            },
+            {
+                "name": "temp",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.tof.dist"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 440,
+        "wires": [
+            [
+                "1f8b6b6e2bfb37c9",
+                "ff4978b900f6c3ba"
+            ]
+        ]
+    },
+    {
+        "id": "6b00fade41edab6c",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "fxToF",
+        "func": "return {\n    devEui: msg.payload.deviceInfo.devEui,\n    srcNode: msg.payload.deviceInfo.deviceName,\n    fPort:  msg.payload.fPort,\n    confirmed: false,\n    payload: {\n        tof: {\n            dist: msg.payload.object.tof.dist,\n            meta: msg.payload.object.tof.meta\n        }\n    }\n};\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 460,
+        "wires": [
+            [
+                "d74ba8cd00af15c1",
+                "3a6619a72bc3bfb6",
+                "04443d1b0ebc1016",
+                "62b7716c46c8b8d7"
+            ]
+        ]
+    },
+    {
+        "id": "d74ba8cd00af15c1",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 520,
+        "y": 460,
+        "wires": [
+            [],
+            [
+                "7344b95ca143607f"
+            ],
+            [
+                "de403b0323ef6eee"
+            ]
+        ]
+    },
+    {
+        "id": "de403b0323ef6eee",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packToF_1",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x12"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x01"
+            },
+            {
+                "name": "temp",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.tof.dist"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 480,
+        "wires": [
+            [
+                "1f8b6b6e2bfb37c9"
+            ]
+        ]
+    },
+    {
+        "id": "8619da18a23f1283",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgEpaper",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1490,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "67df5736c4adbfb1",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packToF_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x12"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.tof.meta"
+            },
+            {
+                "name": "temp",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.tof.dist"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 540,
+        "wires": [
+            [
+                "6e3c038059871f31",
+                "d0bb9c3a449dfb5b"
+            ]
+        ]
+    },
+    {
+        "id": "4d8dd78d76cbafb9",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "debugNd0",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1490,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "bcfbd6439f85ee30",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dl_tofWell",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "51c91357f460bd20",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "debugNd1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1490,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "ff4978b900f6c3ba",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgToF",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "d0bb9c3a449dfb5b",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dl_tofIBC",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "8118818e81fdefc1",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "fx1wire",
+        "func": "return {\n    devEui: msg.payload.deviceInfo.devEui,\n    srcNode: msg.payload.deviceInfo.deviceName,\n    fPort:  msg.payload.fPort,\n    confirmed: false,\n    payload: {\n        onewire: {\n            temp: msg.payload.object.onewire.temp *10,\n            meta: msg.payload.object.onewire.meta\n        }\n    }\n};\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 1080,
+        "wires": [
+            [
+                "cd53461a676870ca"
+            ]
+        ]
+    },
+    {
+        "id": "cd53461a676870ca",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 520,
+        "y": 1080,
+        "wires": [
+            [
+                "e0bfcd16a2e45852"
+            ],
+            [
+                "e0bfcd16a2e45852"
+            ],
+            [
+                "e0bfcd16a2e45852"
+            ]
+        ]
+    },
+    {
+        "id": "e0bfcd16a2e45852",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "pack1wire_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x10"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.onewire.meta"
+            },
+            {
+                "name": "temp",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.onewire.dist"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 1080,
+        "wires": [
+            [
+                "52fb022918421230",
+                "1f8b6b6e2bfb37c9"
+            ]
+        ]
+    },
+    {
+        "id": "04443d1b0ebc1016",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 380,
+        "y": 880,
+        "wires": [
+            [],
+            [
+                "462c701d2de39af0"
+            ],
+            [
+                "00f46642db1e2a2b"
+            ]
+        ]
+    },
+    {
+        "id": "d9dce9b7e346573d",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packFill_1",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0xc0"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x01"
+            },
+            {
+                "name": "percent",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.fill.percent"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 680,
+        "y": 920,
+        "wires": [
+            [
+                "1f8b6b6e2bfb37c9"
+            ]
+        ]
+    },
+    {
+        "id": "aa18e5de8834bb91",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packFill_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0xc0"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x00"
+            },
+            {
+                "name": "percent",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.fill.percent"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 680,
+        "y": 880,
+        "wires": [
+            [
+                "1f8b6b6e2bfb37c9"
+            ]
+        ]
+    },
+    {
+        "id": "462c701d2de39af0",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "fillIBC",
+        "func": "/*\n    scale headroom in IBC to\n    fill percentage\n*/\n\nlet min = flow.get( \"ibc.lvlmin\");  //1200;\nlet max = flow.get( \"ibc.lvlmax\");  //50;\n\nlet headroom = msg.payload.tof.dist;\n\nheadroom = Math.max( max, headroom);\nheadroom = Math.min( min, headroom);\n\nlet level = min - headroom;\nlet ratio = level / ( min - max);\n\nmsg.payload.fill = {\n    percent: ratio * 10000,\n    meta: msg.payload.tof.meta\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 860,
+        "wires": [
+            [
+                "aa18e5de8834bb91",
+                "117ec04c08b79842",
+                "d123f93c3b80b08e"
+            ]
+        ]
+    },
+    {
+        "id": "117ec04c08b79842",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgIBCfill",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "1cd8edb41fad393b",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgWellFill",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1490,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "00f46642db1e2a2b",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "fillWell",
+        "func": "/*\n    scale headroom in Well to\n    fill percentage\n*/\n\nlet min = flow.get( \"well.lvlmin\");  //4200;\nlet max = flow.get( \"well.lvlmax\"); //100;\n\nlet headroom = msg.payload.tof.dist;\n\nheadroom = Math.max( max, headroom);\nheadroom = Math.min( min, headroom);\n\nlet level = min - headroom;\nlet ratio = level / ( min - max);\n\nmsg.payload.fill = {\n    percent: ratio * 10000,\n    meta: msg.payload.tof.meta\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 900,
+        "wires": [
+            [
+                "1cd8edb41fad393b",
+                "d9dce9b7e346573d",
+                "92d00440a87c5283"
+            ]
+        ]
+    },
+    {
+        "id": "236e10a6c085499e",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "debugFill",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload.object.fill",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "c9a39518d3bef68b",
+        "type": "ui_gauge",
+        "z": "bddd20633a52dd61",
+        "name": "IBC",
+        "group": "6301dd40e1e83cb0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "wave",
+        "title": "IBC",
+        "label": "%",
+        "format": "{{msg.payload | number:0}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 910,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "4525a6f69d158f04",
+        "type": "ui_gauge",
+        "z": "bddd20633a52dd61",
+        "name": "Well",
+        "group": "6301dd40e1e83cb0",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "wave",
+        "title": "Well",
+        "label": "%",
+        "format": "{{msg.payload | number:0}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 910,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "d123f93c3b80b08e",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "stripFill",
+        "func": "\nmsg.payload = msg.payload.fill.percent / 100;\nmsg.topic = msg.srcNode;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 780,
+        "wires": [
+            [
+                "c9a39518d3bef68b",
+                "44a5d9c655b9d0e8",
+                "a3695260c7f20498"
+            ]
+        ]
+    },
+    {
+        "id": "92d00440a87c5283",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "stripFill",
+        "func": "msg.payload = msg.payload.fill.percent / 100;\nmsg.topic = msg.srcNode;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 820,
+        "wires": [
+            [
+                "4525a6f69d158f04",
+                "44a5d9c655b9d0e8"
+            ]
+        ]
+    },
+    {
+        "id": "2b8342df2b8e59b6",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "flushEpaper",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1490,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "180f2c2a86af751e",
+        "type": "delay",
+        "z": "bddd20633a52dd61",
+        "name": "dly_40ms",
+        "pauseType": "delay",
+        "timeout": "40",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 880,
+        "y": 220,
+        "wires": [
+            [
+                "2b8342df2b8e59b6",
+                "0642c9223a6dd7a3"
+            ]
+        ]
+    },
+    {
+        "id": "a3695260c7f20498",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgStats",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "44a5d9c655b9d0e8",
+        "type": "ui_chart",
+        "z": "bddd20633a52dd61",
+        "name": "wLevels",
+        "group": "6301dd40e1e83cb0",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Levels",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": true,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "7",
+        "removeOlderPoints": "250",
+        "removeOlderUnit": "86400",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 920,
+        "y": 760,
+        "wires": [
+            [
+                "1f1d09c3a9ca1826"
+            ]
+        ]
+    },
+    {
+        "id": "ec83045856deecbc",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "flush",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "payload",
+                "pt": "msg"
+            },
+            {
+                "t": "set",
+                "p": "complete",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 220,
+        "wires": [
+            [
+                "180f2c2a86af751e"
+            ]
+        ]
+    },
+    {
+        "id": "1f1d09c3a9ca1826",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "chart_out",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "9ef38fce24bb483d",
+        "type": "inject",
+        "z": "bddd20633a52dd61",
+        "name": "clearGraph",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[]",
+        "payloadType": "json",
+        "x": 680,
+        "y": 740,
+        "wires": [
+            [
+                "44a5d9c655b9d0e8"
+            ]
+        ]
+    },
+    {
+        "id": "d394a8f8035b5c92",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packStatus",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x00"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.status.meta"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 640,
+        "wires": [
+            [
+                "a7ecd1d13296ddc2",
+                "1f8b6b6e2bfb37c9",
+                "6e3c038059871f31",
+                "9191ea6d0e7d37c0"
+            ]
+        ]
+    },
+    {
+        "id": "491d934387988a38",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "ibcAlert",
+        "func": "/*\n    escalate on IBC fill level\n*/\n\nlet min = 1200;\nlet max = 50;\n\nlet headroom = msg.payload.tof.dist;\n\nlet meta = 0x00;\n\nif ( headroom < max) meta = 0x60;\nelse if ( headroom < 100) meta = 0x40;\nelse if ( headroom < 200) meta = 0x20;\n\nmsg.payload.status = {\n    meta: meta\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 640,
+        "wires": [
+            [
+                "d394a8f8035b5c92",
+                "1018ad9ba4f34909"
+            ]
+        ]
+    },
+    {
+        "id": "a7ecd1d13296ddc2",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgStatus",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "62b7716c46c8b8d7",
+        "type": "switch",
+        "z": "bddd20633a52dd61",
+        "name": "srcMux",
+        "property": "srcNode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "epaper",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ibc",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "well",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 380,
+        "y": 640,
+        "wires": [
+            [],
+            [
+                "491d934387988a38"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "08997508d083a8a1",
+        "type": "join",
+        "z": "bddd20633a52dd61",
+        "name": "bufIbc",
+        "mode": "custom",
+        "build": "buffer",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "",
+        "joinerType": "bin",
+        "accumulate": false,
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 1150,
+        "y": 560,
+        "wires": [
+            [
+                "c893e51530588d19",
+                "c085c3510189ec71"
+            ]
+        ]
+    },
+    {
+        "id": "c893e51530588d19",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgBufIbc",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "76e92c6d5542d74c",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgIbc",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1470,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "6e3c038059871f31",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "->ibc",
+        "rules": [
+            {
+                "t": "set",
+                "p": "srcEui",
+                "pt": "msg",
+                "to": "devEui",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "devEui",
+                "pt": "msg",
+                "to": "nodes.ibc",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 910,
+        "y": 560,
+        "wires": [
+            [
+                "08997508d083a8a1",
+                "76e92c6d5542d74c"
+            ]
+        ]
+    },
+    {
+        "id": "e51bd9e81525e821",
+        "type": "buffer-maker",
+        "z": "bddd20633a52dd61",
+        "name": "packToF_0",
+        "specification": "spec",
+        "specificationType": "ui",
+        "items": [
+            {
+                "name": "typeID",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "num",
+                "data": "0x12"
+            },
+            {
+                "name": "meta",
+                "type": "uint8",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.tof.meta"
+            },
+            {
+                "name": "temp",
+                "type": "uint16le",
+                "length": 1,
+                "dataType": "msg",
+                "data": "payload.tof.dist"
+            }
+        ],
+        "swap1": "",
+        "swap2": "",
+        "swap3": "",
+        "swap1Type": "swap",
+        "swap2Type": "swap",
+        "swap3Type": "swap",
+        "msgProperty": "payload",
+        "msgPropertyType": "str",
+        "x": 690,
+        "y": 580,
+        "wires": [
+            [
+                "9191ea6d0e7d37c0",
+                "bcfbd6439f85ee30"
+            ]
+        ]
+    },
+    {
+        "id": "4b2cb60646799cb9",
+        "type": "join",
+        "z": "bddd20633a52dd61",
+        "name": "bufWell",
+        "mode": "custom",
+        "build": "buffer",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "",
+        "joinerType": "bin",
+        "accumulate": false,
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 1160,
+        "y": 660,
+        "wires": [
+            [
+                "3d91e7cece1b0885",
+                "c085c3510189ec71"
+            ]
+        ]
+    },
+    {
+        "id": "3d91e7cece1b0885",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgBufWell",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1490,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "9191ea6d0e7d37c0",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "->well",
+        "rules": [
+            {
+                "t": "set",
+                "p": "srcEui",
+                "pt": "msg",
+                "to": "devEui",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "devEui",
+                "pt": "msg",
+                "to": "nodes.well",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 910,
+        "y": 620,
+        "wires": [
+            [
+                "4b2cb60646799cb9",
+                "db72a55c12bc504e"
+            ]
+        ]
+    },
+    {
+        "id": "db72a55c12bc504e",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgWell",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "e18f3d4c9d5fa8b8",
+        "type": "delay",
+        "z": "bddd20633a52dd61",
+        "name": "dly_40ms",
+        "pauseType": "delay",
+        "timeout": "40",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 880,
+        "y": 300,
+        "wires": [
+            [
+                "08997508d083a8a1",
+                "98a0e8f18a701997"
+            ]
+        ]
+    },
+    {
+        "id": "15fa936ad0b1abd7",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "flush",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "payload",
+                "pt": "msg"
+            },
+            {
+                "t": "set",
+                "p": "complete",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 300,
+        "wires": [
+            [
+                "e18f3d4c9d5fa8b8"
+            ]
+        ]
+    },
+    {
+        "id": "889d7610abf291fb",
+        "type": "delay",
+        "z": "bddd20633a52dd61",
+        "name": "dly_40ms",
+        "pauseType": "delay",
+        "timeout": "40",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 880,
+        "y": 380,
+        "wires": [
+            [
+                "4b2cb60646799cb9",
+                "697b1b15e4058380"
+            ]
+        ]
+    },
+    {
+        "id": "465a55b2c56ba1e2",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "flush",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "payload",
+                "pt": "msg"
+            },
+            {
+                "t": "set",
+                "p": "complete",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 380,
+        "wires": [
+            [
+                "889d7610abf291fb"
+            ]
+        ]
+    },
+    {
+        "id": "98a0e8f18a701997",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "flushIbc",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "697b1b15e4058380",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "flushWell",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "64cdf04c5fab41b1",
+        "type": "ui_gauge",
+        "z": "bddd20633a52dd61",
+        "name": "",
+        "group": "6301dd40e1e83cb0",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Mode",
+        "label": "mode",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "3",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "1",
+        "seg2": "2",
+        "diff": false,
+        "className": "",
+        "x": 910,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "1018ad9ba4f34909",
+        "type": "function",
+        "z": "bddd20633a52dd61",
+        "name": "stripFill",
+        "func": "msg.payload = msg.payload.status.meta >> 5;\nmsg.topic = \"mode\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 700,
+        "wires": [
+            [
+                "64cdf04c5fab41b1",
+                "e41b184227f5e50f"
+            ]
+        ]
+    },
+    {
+        "id": "e41b184227f5e50f",
+        "type": "debug",
+        "z": "bddd20633a52dd61",
+        "name": "dbgStatus",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "f4e1214e75216082",
+        "type": "change",
+        "z": "bddd20633a52dd61",
+        "name": "defNodeIDs",
+        "rules": [
+            {
+                "t": "set",
+                "p": "nodes.ibc",
+                "pt": "flow",
+                "to": "504d2c77dbcf465c",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "nodes.well",
+                "pt": "flow",
+                "to": "0839884ba702fe4f",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "nodes.epaper",
+                "pt": "flow",
+                "to": "c6554e1af5370458",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "ibc.lvlmin",
+                "pt": "flow",
+                "to": "1200",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "ibc.lvlmax",
+                "pt": "flow",
+                "to": "50",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "well.lvlmin",
+                "pt": "flow",
+                "to": "4200",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "well.lvlmax",
+                "pt": "flow",
+                "to": "100",
+                "tot": "num"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 410,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "711fe199d03518d2",
+        "type": "mqtt-broker",
+        "name": "local",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "nodeRed",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "6301dd40e1e83cb0",
+        "type": "ui_group",
+        "name": "Water",
+        "tab": "3e7a027b5f601c44",
+        "order": 1,
+        "disp": true,
+        "width": 8,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "3e7a027b5f601c44",
+        "type": "ui_tab",
+        "name": "FonteNova",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
